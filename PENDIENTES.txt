@@ -1,0 +1,46 @@
+PENDIENTES DEL PROYECTO (según guía "Nuevo Documento de texto.txt")
+
+1) Documentación interna en inglés
+- Agregar comentarios y JSDoc en resolvers, schemas y models en inglés, con indentación correcta.
+- Extender README con secciones por cada impresión (1–6) y pasos detallados.
+
+2) Evidencias de ejecución
+- Capturas de pantalla del GraphQL Playground mostrando:
+  a) Empleadores (cédula, nombre, puestos ofertados).
+  b) Profesional específico (por parámetro) con cédula, nombre, profesiones.
+  c) Inventario de vacantes.
+  d) Postulantes por área.
+  e) Cantidad y porcentaje de profesionales por área.
+  f) Cantidad de profesionales por género (incluye other).
+- Adjuntar estas evidencias en una carpeta /evidencias o dentro del README.
+
+3) Consultas específicas solicitadas
+- Añadir query por cédula: getProfessionalByIdentification(identification: String!).
+- (Opcional) Query que devuelva exactamente los campos pedidos para empleadores (formato fijo).
+
+4) Documento de diseño NoSQL
+- Describir colecciones, campos y tipos.
+- Justificar índices y decisiones (strings vs ObjectId, validaciones de catálogo, límites por mes, etc.).
+- Esquema de relaciones y trade-offs.
+
+5) Replicación y disponibilidad
+- Configurar un Replica Set de MongoDB para alta disponibilidad (local o en contenedores).
+- Documentar la metodología, comandos de configuración y pruebas de failover.
+
+6) Consultas distribuidas / paralelismo (PoC)
+- Preparar un pequeño escenario con exportación de datos y un job (Spark/MapReduce u otra herramienta) que calcule, por ejemplo, conteos por área o género.
+- Incluir pasos, scripts y resultados.
+
+7) Empaquetado final
+- Entregar con el nombre: ITI-821-BDAVAN-Proyecto-GrupoN.
+- Estructura clara: código, documentación, evidencias, scripts de carga y PoC distribuida.
+
+8) Alineación de datos con el esquema
+- Asegurar que los valores almacenados de canton coincidan con el enum Canton (PUNTARENAS, ESPARZA, MONTE_DE_ORO).
+- Verificar datos de género para incluir "other" en reportes.
+
+9) Procesos de carga documentados
+- Aunque existe graphql-seed-and-reports.graphql, documentar paso a paso cómo correr los seeds y cómo reemplazar IDs.
+
+Notas:
+- Parte opcional de refactor a ObjectId + populate y CORS no es necesaria por ahora, pero puede agregarse si se requiere.
